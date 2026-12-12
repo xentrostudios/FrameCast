@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrameCast by Xentro Studios | Live phone preview for Premiere Pro &amp; After Effects</title>
+<meta name="description" content="FrameCast streams your Premiere Pro Program Monitor and After Effects composition to any phone over your own Wi-Fi, with synced audio, social safe-zone overlays, guides and scopes.">
+<meta name="theme-color" content="#0b0914">
+<meta property="og:title" content="FrameCast by Xentro Studios">
+<meta property="og:description" content="Live phone preview for Premiere Pro & After Effects. Local network only.">
+<link rel="icon" type="image/png" href="assets/x-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
+<script>
+  // light / dark theme: applied before the page paints, remembered on this device
+  try { if (localStorage.getItem("xentro_theme") === "light") document.documentElement.classList.add("light"); } catch (e) {}
+  function xsToggleTheme() {
+    var light = document.documentElement.classList.toggle("light");
+    try { localStorage.setItem("xentro_theme", light ? "light" : "dark"); } catch (e) {}
+    var m = document.querySelector("meta[name=theme-color]");
+    if (m) m.setAttribute("content", light ? "#f6f5fb" : "#0b0914");
+  }
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top">
+    <span class="logo-mark"><img src="assets/x-mark.png" alt=""></span>
+    <span class="logo-text"><b>Xentro <em>Studios</em></b><small>Create your own dreams</small></span>
+  </a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#setup">Setup</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#tutorial">Tutorial</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <button type="button" id="themeToggle" class="theme-toggle" onclick="xsToggleTheme()" title="Switch light / dark theme" aria-label="Switch light or dark theme">
+    <span class="sky"><span class="clouds"></span></span>
+    <span class="night"><span class="stars">&#10022;</span></span>
+    <span class="thumb"></span>
+  </button>
+  <a class="btn btn-sm" href="#pricing">Download</a>
+</header>
+
+<main id="top">
+  <!-- ============================== HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i>Adobe Premiere Pro &amp; After Effects extension</span>
+      <h1>FrameCast</h1>
+      <p class="tagline">Your edit, live on your phone.</p>
+      <p class="lead">Stream the Program Monitor or active composition to any phone or tablet in real time, with synced audio,
+        straight over your own Wi-Fi. Check vertical edits on the screen your audience actually uses.</p>
+      <ul class="ticks">
+        <li>Full-quality frames straight from Premiere Pro &amp; After Effects</li>
+        <li>Reels, TikTok &amp; Shorts safe-zone overlays, guides, masks &amp; scopes</li>
+        <li>Scan a QR code &mdash; no app, no account, no cloud</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn" href="#pricing"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download for Windows</a>
+        <a class="btn btn-ghost" href="#tutorial"><svg viewBox="0 0 24 24" class="fill"><path d="M8 5l11 7-11 7z"/></svg>How it works</a>
+      </div>
+      <p class="fine">Windows &bull; Premiere Pro 2020+ &bull; After Effects 2020+ &bull; iPhone &amp; Android browsers</p>
+    </div>
+
+    <!-- product preview (pure CSS/SVG, no photos) -->
+    <div class="hero-art" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="panel-mock">
+        <div class="pm-head">
+          <span class="pm-mark"><img src="assets/x-mark.png" alt=""></span>
+          <div><b>FrameCast</b><small>by Xentro Studios</small></div>
+          <span class="live-pill"><i></i>LIVE</span>
+        </div>
+        <div class="pm-card">
+          <span class="pm-tile"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+          <div>
+            <small>SENDING &middot; PROGRAM MONITOR</small>
+            <b>Brand Film &ndash; Final</b>
+            <div class="pm-chips"><span>1080 &times; 1920</span><span>30 fps</span><span class="ok">Audio on</span></div>
+          </div>
+        </div>
+        <div class="pm-stop">Stop Broadcast</div>
+        <div class="pm-qr">
+          <svg viewBox="0 0 29 29" shape-rendering="crispEdges"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM22 0h7v7h-7zM23 1v5h5V1zM24 2h3v3h-3zM0 22h7v7H0zM1 23v5h5v-5zM2 24h3v3H2zM9 0h2v2H9zM13 1h3v1h-3zM17 0h2v3h-2zM9 4h3v2H9zM14 4h2v3h-2zM19 5h2v2h-2zM8 8h3v2H8zM12 9h4v1h-4zM18 8h2v3h-2zM22 9h3v2h-3zM0 9h2v3H0zM3 10h3v2H3zM26 9h3v2h-3zM9 12h2v4H9zM13 12h3v3h-3zM20 12h4v2h-4zM1 14h4v2H1zM25 13h2v4h-2zM6 15h2v3H6zM19 16h3v2h-3zM9 18h4v2H9zM15 18h3v1h-3zM23 18h4v2h-4zM8 21h2v3H8zM11 22h4v2h-4zM17 21h2v2h-2zM21 22h2v3h-2zM24 22h4v2h-4zM9 26h3v3H9zM14 25h2v4h-2zM18 25h3v2h-3zM23 26h2v3h-2zM27 26h2v2h-2z"/></svg>
+        </div>
+        <div class="pm-kv"><span>Session PIN</span><b class="grad-text">8495</b></div>
+      </div>
+
+      <div class="phone">
+        <div class="island"></div>
+        <div class="screen">
+          <div class="scene">
+            <div class="sun"></div>
+            <div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div>
+            <div class="title-card"><span>SUMMER</span><b>DROP</b></div>
+          </div>
+          <div class="safe-zone">
+            <div class="sz-right"><i></i><i></i><i></i><i></i></div>
+            <div class="sz-caption"><b></b><span></span><span></span></div>
+          </div>
+          <div class="ph-top">
+            <span class="g chip-brand"><span class="mk"><img src="assets/x-mark.png" alt=""></span>FrameCast</span>
+            <span class="g chip-live"><i></i>LIVE</span>
+          </div>
+          <div class="g ph-scrub">
+            <span class="play"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>
+            <span class="tc">00:00:12:08</span>
+            <span class="track"><i></i></span>
+          </div>
+          <div class="g ph-dock">
+            <span></span><span class="on"></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== STRIP -->
+  <section class="strip">
+    <div class="stat">
+      <span class="s-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></span>
+      <div class="stat-txt"><b>1 scan</b><span>QR code to connect</span></div>
+    </div>
+    <div class="stat">
+      <span class="s-ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+      <div class="stat-txt"><b>8</b><span>phones at once</span></div>
+    </div>
+    <div class="stat">
+      <span class="s-ico"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 01-.6-8.96A6 6 0 0118 8.5a4.5 4.5 0 01-1 8.9"/><path d="M4 4l16 16"/></svg></span>
+      <div class="stat-txt"><b>0</b><span>cloud uploads</span></div>
+    </div>
+    <div class="stat">
+      <span class="s-ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+      <div class="stat-txt"><b>2 apps</b><span>Premiere Pro &amp; After Effects</span></div>
+    </div>
+  </section>
+
+  <!-- ============================== FEATURES -->
+  <section class="section" id="features">
+    <div class="section-head">
+      <span class="eyebrow"><i></i>Key features</span>
+      <h2>Built for editors who publish to phones</h2>
+      <p>Everything you need to judge a vertical edit on a real phone screen &mdash; while you keep editing.</p>
+    </div>
+    <div class="grid">
+      <article class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Premiere Pro &amp; After Effects</h3>
+        <p>One panel for both apps. FrameCast sends the Program Monitor or the active composition &mdash; never the Source Monitor or Footage viewer.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M4 12h3l3-7 4 14 3-7h3"/></svg></div>
+        <h3>Full-quality frames</h3>
+        <p>Through Adobe Mercury Transmit &mdash; switched on for you &mdash; frames come straight from the app in full resolution &mdash; panel size and layout on your PC don&rsquo;t matter.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg></div>
+        <h3>Synced audio</h3>
+        <p>Hear your mix on the phone, kept in sync with the picture. Mute, unmute and set the volume from the phone.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 6h12M6 17h12"/></svg></div>
+        <h3>Social safe-zone overlays</h3>
+        <p>Instagram Reels, TikTok and YouTube Shorts overlays show where buttons and captions cover your 9:16 frame before you post.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M3 20h18M3 4v16M6 15l3-5 3 3 4-7 3 4"/></svg></div>
+        <h3>Scopes, guides &amp; masks</h3>
+        <p>Luma waveform and RGB parade, rule-of-thirds and safe-margin guides, and 2.39 / 1.85 / 16:9 / 4:5 / 9:16 / 1:1 masks.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></div>
+        <h3>Remote transport</h3>
+        <p>Play, pause and scrub the timeline from the phone. Pinch to zoom, save a frame, flip mirror and go fullscreen.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
+        <h3>Private by design</h3>
+        <p>Local network only &mdash; Wi-Fi, hotspot or USB tether. Every session has its own PIN. Nothing is uploaded, ever.</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></div>
+        <h3>Scan &amp; watch</h3>
+        <p>Scan the QR code with the phone camera. No app to install &mdash; works in Safari and Chrome, on up to 8 devices at once.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== SETUP -->
+  <section class="section" id="setup">
+    <div class="section-head">
+      <span class="eyebrow"><i></i>Quick setup</span>
+      <h2>From download to your phone in 3 steps</h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="num">01</span>
+        <div class="step-art">
+          <div class="setup-win" aria-hidden="true">
+            <div class="sw-title"><img src="assets/x-mark-grad.png" alt=""><span>Setup - FrameCast</span><i class="sw-ctl">&#8212;</i><i class="sw-ctl">&#10005;</i></div>
+            <div class="sw-body">
+              <img class="sw-side" src="assets/setup-side.png" alt="">
+              <div class="sw-text">
+                <b>Welcome to FrameCast PRO</b>
+                <p>Live preview of Premiere Pro and After Effects on your phone, over your own Wi-Fi.</p>
+                <p>Please close Premiere Pro and After Effects before you continue.</p>
+              </div>
+            </div>
+            <div class="sw-foot"><span class="sw-btn def">Next</span><span class="sw-btn">Cancel</span></div>
+          </div>
+        </div>
+        <h3>Run the installer</h3>
+        <p>Close Premiere Pro / After Effects and run the FrameCast setup. Everything is included &mdash; nothing else to download.</p>
+      </article>
+      <article class="step">
+        <span class="num">02</span>
+        <div class="step-art">
+          <div class="pr-app" aria-hidden="true">
+            <div class="pr-bar"><span>File</span><span>Edit</span><span>Clip</span><span>Sequence</span><span>Markers</span><span class="on">Window</span><span>Help</span></div>
+            <div class="pr-menu">
+              <span>Workspaces<i>&#8250;</i></span>
+              <span>Find Extensions on Exchange...</span>
+              <span class="hl">Extensions<i>&#8250;</i></span>
+              <hr>
+              <span>Audio Clip Mixer</span>
+              <span><em>&#10003;</em>Effect Controls</span>
+              <span>Essential Graphics</span>
+              <span>Lumetri Color</span>
+              <span><em>&#10003;</em>Program Monitor</span>
+            </div>
+            <div class="pr-sub"><span class="hl">FrameCast</span></div>
+          </div>
+        </div>
+        <h3>Open FrameCast</h3>
+        <p>Window &rarr; Extensions &rarr; FrameCast. It sets itself up &mdash; no preferences or settings to change.</p>
+      </article>
+      <article class="step">
+        <span class="num">03</span>
+        <div class="step-art">
+          <div class="scan" aria-hidden="true">
+            <img class="scan-panel" src="assets/panel-live.png" alt="">
+            <div class="scan-phone"><span class="chip-live"><i></i>LIVE</span><div class="sp-title"><span>SUMMER</span><b>DROP</b></div></div>
+          </div>
+        </div>
+        <h3>Scan &amp; go live</h3>
+        <p>Click Start Broadcast and scan the QR code. Your edit is on the phone, with sound, in about a second.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== PRICING -->
+  <section class="section" id="pricing">
+    <div class="section-head">
+      <span class="eyebrow"><i></i>Plans</span>
+      <h2>Try it free for 30 days</h2>
+      <p>Every feature unlocked in the trial. Upgrade to PRO when you&rsquo;re ready.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <span class="plan-tag">Trial</span>
+        <h3>FrameCast Trial</h3>
+        <p class="plan-sub">Full features for 30 days</p>
+        <div class="price"><b>Free</b><span>30 days</span></div>
+        <ul>
+          <li>Premiere Pro &amp; After Effects</li>
+          <li>Full-quality Mercury Transmit frames</li>
+          <li>Synced audio</li>
+          <li>Reels, TikTok &amp; Shorts overlays</li>
+          <li>Guides, masks &amp; scopes</li>
+          <li>Up to 8 phones at once</li>
+          <li class="no">Stops after 30 days</li>
+        </ul>
+        <a class="btn btn-ghost wide" id="trialLink" href="#" target="_blank" rel="noopener">Download Free Trial</a>
+      </article>
+      <article class="plan pro">
+        <span class="plan-tag">PRO</span>
+        <h3>FrameCast PRO</h3>
+        <p class="plan-sub">Unlimited, no trial timer</p>
+        <div class="price"><b id="proPrice">PRO</b><span>one-time</span></div>
+        <ul>
+          <li>Everything in the Trial</li>
+          <li>Unlimited use &mdash; no time limit</li>
+          <li>Installs over the Trial in place</li>
+          <li>Free updates</li>
+          <li>Email support from Xentro Studios</li>
+        </ul>
+        <a class="btn wide" id="proLink" href="#" target="_blank" rel="noopener">Get FrameCast PRO &rarr;</a>
+      </article>
+    </div>
+    <p class="fine center">Windows only. macOS is not supported in version 1.0.</p>
+  </section>
+
+  <!-- ============================== TUTORIAL -->
+  <section class="section" id="tutorial">
+    <div class="section-head">
+      <span class="eyebrow"><i></i>Video walkthrough</span>
+      <h2>Full setup &amp; workflow tutorial</h2>
+      <p>See FrameCast installed and running in Premiere Pro and After Effects, start to finish.</p>
+    </div>
+    <div class="video-wrap">
+      <div class="video-box" id="videoBox">
+        <button type="button" class="video-poster" id="videoPoster" aria-label="Play the FrameCast tutorial">
+          <span class="vp-brand"><span class="vp-mark"><img src="assets/x-mark.png" alt=""></span>FrameCast tutorial</span>
+          <span class="vp-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="vp-note" id="videoNote">Tutorial video coming soon</span>
+        </button>
+      </div>
+      <div class="video-meta"><span>Step-by-step installation &amp; phone preview walkthrough</span><a id="videoLink" href="#" target="_blank" rel="noopener" hidden>Open in new tab &rarr;</a></div>
+    </div>
+  </section>
+
+  <!-- ============================== FAQ -->
+  <section class="section" id="faq">
+    <div class="section-head">
+      <span class="eyebrow"><i></i>FAQ</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do I need to install anything on my phone?</summary>
+        <p>No. Scan the QR code shown in the FrameCast panel with the phone camera and the preview opens in Safari or Chrome.</p>
+      </details>
+      <details>
+        <summary>Does my video go to the internet?</summary>
+        <p>Never. FrameCast works only on your local network &mdash; the same Wi-Fi, your phone&rsquo;s hotspot or USB tethering. Video and audio go directly from your PC to your phone.</p>
+      </details>
+      <details>
+        <summary>Do I need to install or set up anything else?</summary>
+        <p>No. One installer includes everything, and FrameCast switches on Adobe Mercury Transmit for you. In After Effects, restart once after first use for the sharpest picture.</p>
+      </details>
+      <details>
+        <summary>Which versions are supported?</summary>
+        <p>Premiere Pro 2020 (14.0) or later and After Effects 2020 (17.0) or later, on Windows 10 (2004+) or Windows 11, 64-bit.</p>
+      </details>
+      <details>
+        <summary>My phone can&rsquo;t open the page. What now?</summary>
+        <p>Phone and PC must be on the same network. Guest, office and hotel Wi-Fi often keep devices apart &mdash; connect the PC to your phone&rsquo;s hotspot instead. If the PC has several networks, pick the right one under the QR code.</p>
+      </details>
+      <details>
+        <summary>How does the trial work?</summary>
+        <p>The trial unlocks every feature for 30 days from the first time you open the panel. Reinstalling or changing the PC&rsquo;s date doesn&rsquo;t restart it. To keep going, click Get PRO in the panel and run the PRO installer &mdash; it replaces the trial and keeps your settings.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============================== MORE TOOLS -->
+  <section class="section" id="tools">
+    <div class="tools-head">
+      <div>
+        <span class="eyebrow"><i></i>Xentro ecosystem</span>
+        <h2>Explore more Xentro tools</h2>
+      </div>
+      <a class="more-link" href="https://xentro-tools.vercel.app/" target="_blank" rel="noopener">View all web tools &rarr;</a>
+    </div>
+    <div class="tools">
+      <article class="tool">
+        <div class="tool-art">
+          <div class="ta-row"><span class="pill">WebGL Canvas</span><span class="pill">4K Alpha</span></div>
+          <div class="ta-3d">3D</div>
+          <div class="ta-row mono"><span>Extrude: 45px</span><span>Bevel: Round</span></div>
+        </div>
+        <h3>3D Title &amp; Text Studio</h3>
+        <p>Create 3D vector titles, customize extrusion depth and lighting, and export transparent alpha animations right in the browser.</p>
+        <a class="btn wide btn-sm" href="https://xentro-tools.vercel.app/title-studio" target="_blank" rel="noopener">Launch tool &rarr;</a>
+      </article>
+      <article class="tool">
+        <div class="tool-art">
+          <div class="ta-row"><span class="pill mono">bezier(.25,1,.5,1)</span><span class="pill">easeOutQuart</span></div>
+          <svg class="ta-curve" viewBox="0 0 220 64" fill="none"><line x1="18" y1="54" x2="72" y2="12" stroke="#9d8cff" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="202" y1="12" x2="112" y2="12" stroke="#9d8cff" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M18 54C72 12 112 12 202 12" stroke="url(#tcg)" stroke-width="3.5" stroke-linecap="round"/><defs><linearGradient id="tcg" x1="0" x2="1"><stop offset="0" stop-color="#6a16d9"/><stop offset="1" stop-color="#2e7bff"/></linearGradient></defs><circle cx="18" cy="54" r="4.5" fill="#6a16d9"/><circle cx="72" cy="12" r="4.5" fill="#9d8cff" stroke="#fff" stroke-width="1.5"/><circle cx="112" cy="12" r="4.5" fill="#4b3ff0" stroke="#fff" stroke-width="1.5"/><circle cx="202" cy="12" r="4.5" fill="#2e7bff"/></svg>
+          <div class="ta-row center"><span class="pill strong">&#9889; Bezier Curve Studio</span></div>
+        </div>
+        <h3>Motion Curve &amp; Easing</h3>
+        <p>Craft cubic-bezier speed curves visually, preview the motion live, and copy keyframe values ready for After Effects.</p>
+        <a class="btn wide btn-sm" href="https://xentro-tools.vercel.app/easing-curve-studio" target="_blank" rel="noopener">Launch tool &rarr;</a>
+      </article>
+      <article class="tool">
+        <div class="tool-art">
+          <div class="ta-row"><span class="pill">9:16 Vertical</span><span class="pill">Reels &amp; Shorts</span></div>
+          <div class="ta-safe"><div class="mono"><span>Header UI</span><span>1080px</span></div><b>&bull; 100% Safe Zone</b><div class="mono"><span>Captions</span><span>1920px</span></div></div>
+          <div class="ta-row center"><span class="pill strong">Zero Cropped Elements</span></div>
+        </div>
+        <h3>Social Safe Zone Overlay</h3>
+        <p>Keep titles, lower thirds and captions clear of TikTok, Instagram Reels and YouTube Shorts buttons.</p>
+        <a class="btn wide btn-sm" href="https://xentro-tools.vercel.app/safe-zone" target="_blank" rel="noopener">Launch tool &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== FINAL CTA -->
+  <section class="final">
+    <span class="final-mark"><img src="assets/x-mark.png" alt=""></span>
+    <h2>See your edit the way your audience will.</h2>
+    <a class="btn" href="#pricing">Download FrameCast</a>
+  </section>
+</main>
+
+<section class="council">
+  <span class="council-mark"><img src="assets/x-mark.png" alt=""></span>
+  <div class="council-text">
+    <h3>Xentro Editor Council</h3>
+    <p>Join 500+ video editors sharing motion presets, project critiques, and freelance tips.</p>
+  </div>
+  <a class="btn btn-sm" href="https://chat.whatsapp.com/JRh8GHhmmwk9DzIK13NjHy" target="_blank" rel="noopener">Join Free Community &rarr;</a>
+</section>
+
+<footer class="foot">
+  <img class="wm-dark" src="assets/xentro-studios-white.png" alt="Xentro Studios"><img class="wm-light" src="assets/xentro-studios-color.png" alt="Xentro Studios">
+  <p>&copy; 2026 Xentro Studios &middot; <a href="mailto:xentrostudios@gmail.com">xentrostudios@gmail.com</a></p>
+  <p class="legal">Adobe, Premiere Pro and After Effects are trademarks of Adobe Inc. FrameCast is an independent product and is not affiliated with or endorsed by Adobe.</p>
+</footer>
+
+<script src="script.js?v=3"></script>
+</body>
+</html>
