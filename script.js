@@ -3,9 +3,13 @@ var FRAMECAST_LINKS = {
   trial: "https://xentros.gumroad.com/l/FrameCast", // free Trial download page (Gumroad)
   pro: "https://kreato.co.in/xentro-studios/efddd079-90c5-444e-90ea-6029fd51022b", // PRO purchase page (Kreato)
   proPrice: "PRO",                         // shown on the PRO card, e.g. "$19" or "₹999"
-  // Tutorial video: paste a Google Drive "preview" link (https://drive.google.com/file/d/ID/preview)
-  // or a YouTube embed link (https://www.youtube.com/embed/ID). Leave "" to show "coming soon".
-  tutorial: "https://drive.google.com/file/d/1gV4N8epmPU5DpkSsQ0LZbloYrgctmQaS/preview"
+  // Tutorial video - a Google Drive share link or a YouTube link. Leave "" to show "coming soon".
+  tutorial: "https://drive.google.com/file/d/1gV4N8epmPU5DpkSsQ0LZbloYrgctmQaS/view",
+  // The tutorial as an MP4 file uploaded next to index.html (720p, under GitHub's 25 MB
+  // upload limit). It plays in the browser's own clean video player; if it is missing,
+  // the "tutorial" link above is used instead. Google Drive links cannot go here: Google
+  // blocks websites from playing Drive files in their own video player.
+  tutorialFile: ""
 };
 
 (function () {
@@ -51,9 +55,31 @@ var FRAMECAST_LINKS = {
     scaler.style.height = Math.round(h / k) + "px";
     scaler.style.transform = "scale(" + k + ")";
   }
-  if (!url && poster) poster.classList.add("soon");
+  // a direct MP4 link plays in the browser's own video player (Drive links are skipped)
+  var fileSrc = FRAMECAST_LINKS.tutorialFile || "";
+  if (/drive\.google\.com|drive\.usercontent/.test(fileSrc)) fileSrc = "";
+  function playFile() {
+    var v = document.createElement("video");
+    v.className = "video-native";
+    v.src = fileSrc;
+    v.poster = "tutorial-thumb.webp";
+    v.controls = true;
+    v.preload = "auto";
+    v.setAttribute("playsinline", "");
+    v.setAttribute("controlsList", "nodownload");
+    v.addEventListener("error", function () { fileSrc = ""; playEmbed(); });
+    box.innerHTML = "";
+    box.appendChild(v);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  if (!url && !fileSrc && poster) poster.classList.add("soon");
   if (poster) poster.addEventListener("click", function () {
-    if (!url || !box) return;
+    if (!box) return;
+    if (fileSrc) playFile(); else if (url) playEmbed();
+  });
+  function playEmbed() {
+    if (!url) return;
     scaler = document.createElement("div");
     scaler.className = "video-scaler";
     var f = document.createElement("iframe");
@@ -65,6 +91,35 @@ var FRAMECAST_LINKS = {
     box.innerHTML = "";
     box.appendChild(scaler);
     fitVideo();
-  });
+    if (isPhone()) goFullscreen();
+  }
+
+  // Phones: play full screen (landscape on Android). Drive's touch player is made for a
+  // full screen, so its controls look normal there. iPhones cannot put a page element
+  // full screen, so they keep the in-page player.
+  function isPhone() {
+    return !!(window.matchMedia && window.matchMedia("(pointer: coarse) and (max-width: 900px)").matches);
+  }
+  function goFullscreen() {
+    var req = box.requestFullscreen || box.webkitRequestFullscreen;
+    if (!req) return;
+    try {
+      var p = req.call(box);
+      var lock = function () {
+        try {
+          if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
+        } catch (e) {}
+      };
+      if (p && p.then) p.then(lock, function () {}); else lock();
+    } catch (e) {}
+  }
+  function onFullscreenChange() {
+    if (!(document.fullscreenElement || document.webkitFullscreenElement)) {
+      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+    }
+    setTimeout(fitVideo, 60);
+  }
+  document.addEventListener("fullscreenchange", onFullscreenChange);
+  document.addEventListener("webkitfullscreenchange", onFullscreenChange);
   window.addEventListener("resize", fitVideo);
 })();
