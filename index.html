@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FrameCast by Xentro Studios | Live phone preview for Premiere Pro &amp; After Effects</title>
 <meta name="description" content="FrameCast streams your Premiere Pro Program Monitor and After Effects composition to any phone over your own Wi-Fi, with synced audio, social safe-zone overlays, guides and scopes.">
-<meta name="theme-color" content="#0b0914">
+<meta name="theme-color" content="#f6f5fb">
 <meta property="og:title" content="FrameCast by Xentro Studios">
 <meta property="og:description" content="Live phone preview for Premiere Pro & After Effects. Local network only.">
 <link rel="icon" type="image/png" href="x-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=5">
 <script>
   // light / dark theme: applied before the page paints, remembered on this device
-  try { if (localStorage.getItem("xentro_theme") === "light") document.documentElement.classList.add("light"); } catch (e) {}
+  try { if (localStorage.getItem("xentro_theme") !== "dark") document.documentElement.classList.add("light"); } catch (e) {}
   function xsToggleTheme() {
     var light = document.documentElement.classList.toggle("light");
     try { localStorage.setItem("xentro_theme", light ? "light" : "dark"); } catch (e) {}
@@ -305,12 +305,11 @@
     <div class="video-wrap">
       <div class="video-box" id="videoBox">
         <button type="button" class="video-poster" id="videoPoster" aria-label="Play the FrameCast tutorial">
-          <span class="vp-brand"><span class="vp-mark"><img src="x-mark.png" alt=""></span>FrameCast tutorial</span>
+          <img class="vp-thumb" src="tutorial-thumb.webp" alt="FrameCast tutorial: live phone preview for Premiere Pro and After Effects">
           <span class="vp-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-          <span class="vp-note" id="videoNote">Tutorial video coming soon</span>
         </button>
       </div>
-      <div class="video-meta"><span>Step-by-step installation &amp; phone preview walkthrough</span><a id="videoLink" href="#" target="_blank" rel="noopener" hidden>Open in new tab &rarr;</a></div>
+      <div class="video-meta"><span>Step-by-step installation &amp; phone preview walkthrough</span></div>
     </div>
   </section>
 
@@ -414,6 +413,6 @@
   <p class="legal">Adobe, Premiere Pro and After Effects are trademarks of Adobe Inc. FrameCast is an independent product and is not affiliated with or endorsed by Adobe.</p>
 </footer>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
