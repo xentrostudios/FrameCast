@@ -47,12 +47,6 @@ var FRAMECAST_LINKS = {
   if (!url && poster) poster.classList.add("soon");
   if (poster) poster.addEventListener("click", function () {
     if (!url || !box) return;
-    // phones: inside a page, Drive only offers its touch player (big buttons over a dimmed
-    // picture), so open the video in Drive's own full-screen player instead
-    if (window.matchMedia && window.matchMedia("(max-width: 760px)").matches) {
-      window.open(url.replace("/preview", "/view"), "_blank", "noopener");
-      return;
-    }
     scaler = document.createElement("div");
     scaler.className = "video-scaler";
     var f = document.createElement("iframe");
