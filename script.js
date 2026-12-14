@@ -31,7 +31,14 @@ var FRAMECAST_LINKS = {
   // ---------- tutorial video (click to play)
   // Drive switches to a cramped mobile player in small frames, so the player is drawn
   // at least 720px wide and scaled down to fit the box.
-  var url = FRAMECAST_LINKS.tutorial;
+  // A YouTube link (any form: watch?v=, youtu.be/, /shorts/, /embed/) plays in YouTube's
+  // player, which starts on the first tap and stays clean on phones. A Google Drive link
+  // plays in Drive's player.
+  var url = FRAMECAST_LINKS.tutorial || "";
+  var yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+  var drive = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (yt) url = "https://www.youtube-nocookie.com/embed/" + yt[1] + "?autoplay=1&playsinline=1&rel=0&modestbranding=1";
+  else if (drive) url = "https://drive.google.com/file/d/" + drive[1] + "/preview";
   var poster = document.getElementById("videoPoster");
   var box = document.getElementById("videoBox");
   var scaler = null;
@@ -39,7 +46,7 @@ var FRAMECAST_LINKS = {
     if (!scaler || !box) return;
     var w = box.clientWidth, h = box.clientHeight;
     if (!w || !h) return;
-    var tw = Math.max(w, 720), k = w / tw;
+    var tw = yt ? w : Math.max(w, 720), k = w / tw;
     scaler.style.width = tw + "px";
     scaler.style.height = Math.round(h / k) + "px";
     scaler.style.transform = "scale(" + k + ")";
