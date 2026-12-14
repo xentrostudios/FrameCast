@@ -74,13 +74,13 @@ var FRAMECAST_LINKS = {
     if (p && p.catch) p.catch(function () {});
   }
   if (!url && !fileSrc && poster) poster.classList.add("soon");
-  // Phones: tapping the thumbnail opens the video in a new tab, in Drive's (or YouTube's)
-  // own full player, which is built for phones. Computers play it inside the page.
+  // Phones: tapping the thumbnail opens tutorial.html (this site) in a new tab, showing the
+  // video full screen. A drive.google.com link would be caught by the Google Drive app on
+  // Android, which asks the visitor to pick an account. Computers play it inside the page.
   function isPhone() {
     return !!(window.matchMedia && window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 900px)").matches);
   }
-  var watchUrl = yt ? "https://www.youtube.com/watch?v=" + yt[1]
-    : drive ? "https://drive.google.com/file/d/" + drive[1] + "/view" : url;
+  var watchUrl = yt ? "tutorial.html?y=" + yt[1] : drive ? "tutorial.html?d=" + drive[1] : url;
   if (poster) poster.addEventListener("click", function () {
     if (!box) return;
     if (fileSrc) { playFile(); return; }
