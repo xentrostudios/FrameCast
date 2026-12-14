@@ -74,9 +74,19 @@ var FRAMECAST_LINKS = {
     if (p && p.catch) p.catch(function () {});
   }
   if (!url && !fileSrc && poster) poster.classList.add("soon");
+  // Phones: tapping the thumbnail opens the video in a new tab, in Drive's (or YouTube's)
+  // own full player, which is built for phones. Computers play it inside the page.
+  function isPhone() {
+    return !!(window.matchMedia && window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 900px)").matches);
+  }
+  var watchUrl = yt ? "https://www.youtube.com/watch?v=" + yt[1]
+    : drive ? "https://drive.google.com/file/d/" + drive[1] + "/view" : url;
   if (poster) poster.addEventListener("click", function () {
     if (!box) return;
-    if (fileSrc) playFile(); else if (url) playEmbed();
+    if (fileSrc) { playFile(); return; }
+    if (!url) return;
+    if (isPhone()) { window.open(watchUrl, "_blank", "noopener"); return; }
+    playEmbed();
   });
   function playEmbed() {
     if (!url) return;
@@ -91,35 +101,6 @@ var FRAMECAST_LINKS = {
     box.innerHTML = "";
     box.appendChild(scaler);
     fitVideo();
-    if (isPhone()) goFullscreen();
   }
-
-  // Phones: play full screen (landscape on Android). Drive's touch player is made for a
-  // full screen, so its controls look normal there. iPhones cannot put a page element
-  // full screen, so they keep the in-page player.
-  function isPhone() {
-    return !!(window.matchMedia && window.matchMedia("(pointer: coarse) and (max-width: 900px)").matches);
-  }
-  function goFullscreen() {
-    var req = box.requestFullscreen || box.webkitRequestFullscreen;
-    if (!req) return;
-    try {
-      var p = req.call(box);
-      var lock = function () {
-        try {
-          if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
-        } catch (e) {}
-      };
-      if (p && p.then) p.then(lock, function () {}); else lock();
-    } catch (e) {}
-  }
-  function onFullscreenChange() {
-    if (!(document.fullscreenElement || document.webkitFullscreenElement)) {
-      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
-    }
-    setTimeout(fitVideo, 60);
-  }
-  document.addEventListener("fullscreenchange", onFullscreenChange);
-  document.addEventListener("webkitfullscreenchange", onFullscreenChange);
   window.addEventListener("resize", fitVideo);
 })();
